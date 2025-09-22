@@ -1,0 +1,6 @@
+@alfresco_consume_HostAddress = http://localhost:5278
+
+GET {{alfresco_consume_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

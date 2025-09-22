@@ -1,0 +1,228 @@
+[
+  {
+    "ContainingType": "alfresco_consume.Controllers.AlfrescoController",
+    "Method": "GetChildren",
+    "RelativePath": "api/Alfresco/nodes/{nodeId}/children",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "nodeId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "alfresco_consume.Controllers.AlfrescoController",
+    "Method": "DownloadFile",
+    "RelativePath": "api/Alfresco/nodes/{nodeId}/download",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "nodeId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "alfresco_consume.Controllers.AlfrescoController",
+    "Method": "GetNodeTags",
+    "RelativePath": "api/Alfresco/nodes/{nodeId}/tags",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "nodeId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "alfresco_consume.Controllers.AlfrescoController",
+    "Method": "AddNodeTag",
+    "RelativePath": "api/Alfresco/nodes/{nodeId}/tags",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "nodeId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "alfresco_consume.Controllers.AlfrescoController\u002BTagRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "alfresco_consume.Controllers.AlfrescoController",
+    "Method": "DeleteNodeTag",
+    "RelativePath": "api/Alfresco/nodes/{nodeId}/tags/{tagId}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "nodeId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "tagId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "alfresco_consume.Controllers.AlfrescoController",
+    "Method": "CreateFolder",
+    "RelativePath": "api/Alfresco/nodes/{parentNodeId}/folder",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "parentNodeId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "alfresco_consume.Models.FolderCreateRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "alfresco_consume.Controllers.AlfrescoController",
+    "Method": "UploadFile",
+    "RelativePath": "api/Alfresco/nodes/{parentNodeId}/upload",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "parentNodeId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "file",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "alfresco_consume.Controllers.AlfrescoController",
+    "Method": "SearchNodes",
+    "RelativePath": "api/Alfresco/search/nodes",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "term",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "skipCount",
+        "Type": "System.Int32",
+        "IsRequired": false
+      },
+      {
+        "Name": "maxItems",
+        "Type": "System.Int32",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "alfresco_consume.Controllers.AlfrescoController",
+    "Method": "GetSites",
+    "RelativePath": "api/Alfresco/sites",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "alfresco_consume.Controllers.AlfrescoController",
+    "Method": "CreateSite",
+    "RelativePath": "api/Alfresco/sites",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "alfresco_consume.Models.SiteCreateRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "alfresco_consume.Controllers.AlfrescoController",
+    "Method": "GetAllTags",
+    "RelativePath": "api/Alfresco/tags",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "alfresco_consume.Controllers.AlfrescoController",
+    "Method": "CreateGlobalTag",
+    "RelativePath": "api/Alfresco/tags",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "alfresco_consume.Controllers.AlfrescoController\u002BTagRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "alfresco_consume.Controllers.AlfrescoController",
+    "Method": "DeleteGlobalTag",
+    "RelativePath": "api/Alfresco/tags/{tagId}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "tagId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  }
+]
