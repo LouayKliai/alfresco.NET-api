@@ -1,8 +1,8 @@
 [
   {
     "ContainingType": "alfresco_consume.Controllers.AlfrescoController",
-    "Method": "GetChildren",
-    "RelativePath": "api/Alfresco/nodes/{nodeId}/children",
+    "Method": "GetNodeDetails",
+    "RelativePath": "api/Alfresco/nodes/{nodeId}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -10,6 +10,27 @@
       {
         "Name": "nodeId",
         "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "alfresco_consume.Controllers.AlfrescoController",
+    "Method": "UpdateNodeMetadata",
+    "RelativePath": "api/Alfresco/nodes/{nodeId}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "nodeId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "alfresco_consume.Models.UpdateNodeRequest",
         "IsRequired": true
       }
     ],
@@ -26,6 +47,43 @@
       {
         "Name": "nodeId",
         "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "alfresco_consume.Controllers.AlfrescoController",
+    "Method": "GetNodeProperties",
+    "RelativePath": "api/Alfresco/nodes/{nodeId}/properties",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "nodeId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "alfresco_consume.Controllers.AlfrescoController",
+    "Method": "UpdateNodeProperties",
+    "RelativePath": "api/Alfresco/nodes/{nodeId}/properties",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "nodeId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "properties",
+        "Type": "System.Collections.Generic.Dictionary\u00602[[System.String, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e],[System.Object, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
         "IsRequired": true
       }
     ],
@@ -62,7 +120,7 @@
       },
       {
         "Name": "request",
-        "Type": "alfresco_consume.Controllers.AlfrescoController\u002BTagRequest",
+        "Type": "alfresco_consume.Models.TagRequest",
         "IsRequired": true
       }
     ],
@@ -203,7 +261,7 @@
     "Parameters": [
       {
         "Name": "request",
-        "Type": "alfresco_consume.Controllers.AlfrescoController\u002BTagRequest",
+        "Type": "alfresco_consume.Models.TagRequest",
         "IsRequired": true
       }
     ],

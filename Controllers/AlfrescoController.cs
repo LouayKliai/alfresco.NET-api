@@ -29,12 +29,7 @@ namespace alfresco_consume.Controllers
             return Ok(result);
         }
 
-        [HttpGet("nodes/{nodeId}/children")]
-        public async Task<IActionResult> GetChildren(string nodeId)
-        {
-            var result = await _alfrescoService.ListChildrenAsync(nodeId);
-            return Ok(result);
-        }
+
 
         [HttpPost("nodes/{parentNodeId}/folder")]
         public async Task<IActionResult> CreateFolder(string parentNodeId, [FromBody] FolderCreateRequest request)
@@ -79,13 +74,6 @@ namespace alfresco_consume.Controllers
         }
 
 
-        [HttpGet("nodes/{nodeId}/download")]
-        public async Task<IActionResult> DownloadFile(string nodeId)
-        {
-            var stream = await _alfrescoService.DownloadFileAsync(nodeId);
-            return File(stream, "application/octet-stream");
-        }
-
         [HttpDelete("nodes/{nodeId}/tags/{tagId}")]
         public async Task<IActionResult> DeleteNodeTag(string nodeId, string tagId)
         {
@@ -115,11 +103,7 @@ namespace alfresco_consume.Controllers
             }
         }
 
-        // Classe pour récupérer la requête POST
-        public class TagRequest
-        {
-            public string Tag { get; set; }
-        }
+
 
 
         [HttpPost("tags")]
@@ -152,9 +136,9 @@ namespace alfresco_consume.Controllers
             }
         }
 
-        
 
-       
+
+
 
         [HttpGet("search/nodes")]
         public async Task<IActionResult> SearchNodes([FromQuery] string term, [FromQuery] int skipCount = 0, [FromQuery] int maxItems = 100)
@@ -171,5 +155,93 @@ namespace alfresco_consume.Controllers
         }
 
 
+        [HttpGet("nodes/{nodeId}/download")]
+        public async Task<IActionResult> DownloadFile(string nodeId)
+        {
+            try
+            {
+                var fileResult = await _alfrescoService.DownloadFileWithMetadataAsync(nodeId);
+                return File(fileResult.ContentStream, fileResult.MimeType, fileResult.FileName);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { message = $"Erreur téléchargement: {ex.Message}" });
+            }
+        }
+
+
+
+        [HttpGet("nodes/{nodeId}")]
+        public async Task<IActionResult> GetNodeDetails(string nodeId)
+        {
+            try
+            {
+                var result = await _alfrescoService.GetNodeDetailsAsync(nodeId);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { message = $"Erreur: {ex.Message}" });
+            }
+        }
+
+
+        [HttpPut("nodes/{nodeId}")]
+        public async Task<IActionResult> UpdateNodeMetadata(string nodeId, [FromBody] UpdateNodeRequest request)
+        {
+            try
+            {
+                var updateData = new
+                {
+                    name = request.Name,
+                    properties = request.Properties,
+                    aspectNames = request.AspectNames
+                };
+
+                var result = await _alfrescoService.UpdateNodeAsync(nodeId, updateData);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { message = $"Erreur: {ex.Message}" });
+            }
+        }
+
+        // GET /api/alfresco/nodes/{nodeId}/properties - Voir seulement les propriétés
+        [HttpGet("nodes/{nodeId}/properties")]
+        public async Task<IActionResult> GetNodeProperties(string nodeId)
+        {
+            try
+            {
+                var result = await _alfrescoService.GetNodeDetailsAsync(nodeId);
+                var properties = result.GetProperty("entry").GetProperty("properties");
+                return Ok(properties);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { message = $"Erreur: {ex.Message}" });
+            }
+        }
+
+        // PATCH /api/alfresco/nodes/{nodeId}/properties - Modifier seulement les propriétés
+        [HttpPatch("nodes/{nodeId}/properties")]
+        public async Task<IActionResult> UpdateNodeProperties(string nodeId, [FromBody] Dictionary<string, object> properties)
+        {
+            try
+            {
+                var updateData = new { properties };
+                var result = await _alfrescoService.UpdateNodeAsync(nodeId, updateData);
+                return Ok(result);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new { message = $"Erreur: {ex.Message}" });
+            }
+        }
     }
+
+
+
+
+
 }

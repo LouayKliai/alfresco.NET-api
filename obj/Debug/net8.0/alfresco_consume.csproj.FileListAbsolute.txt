@@ -33,3 +33,4 @@ C:\Users\4519L\source\repos\alfresco_consume\alfresco_consume\obj\Debug\net8.0\r
 C:\Users\4519L\source\repos\alfresco_consume\alfresco_consume\obj\Debug\net8.0\alfresco_consume.pdb
 C:\Users\4519L\source\repos\alfresco_consume\alfresco_consume\obj\Debug\net8.0\alfresco_consume.genruntimeconfig.cache
 C:\Users\4519L\source\repos\alfresco_consume\alfresco_consume\obj\Debug\net8.0\ref\alfresco_consume.dll
+C:\Users\4519L\source\repos\alfresco_consume\alfresco_consume\obj\Debug\net8.0\alfresco_consume.sourcelink.json

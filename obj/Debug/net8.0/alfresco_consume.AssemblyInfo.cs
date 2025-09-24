@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("alfresco_consume")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9f56e3e3fbb5571ddc378542d8b4f7054e76bf37")]
 [assembly: System.Reflection.AssemblyProductAttribute("alfresco_consume")]
 [assembly: System.Reflection.AssemblyTitleAttribute("alfresco_consume")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
